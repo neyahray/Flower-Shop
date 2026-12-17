@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Orders')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: adminHeader('orders')}"></nav>
+<div class="container">
+    <div class="page-head">
+        <h2>Order List</h2>
+    </div>
+    <div class="table-wrap">
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Customer name</th>
+                <th>Customer phone</th>
+                <th>Status</th>
+                <th>Priority</th>
+                <th>Total sum</th>
+                <th>Employee</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="order : ${orders}">
+                <td th:text="${order.orderId}">0</td>
+                <td th:text="${order.customer.name}">Null</td>
+                <td th:text="${order.customer.phone}">Null</td>
+                <td><span class="status" th:classappend="'status-' + ${#strings.toLowerCase(order.status)}" th:text="${order.status}">PENDING</span></td>
+                <td th:text="${order.priority}">Null</td>
+                <td>$<span th:text="${#numbers.formatDecimal(order.total, 1, 2)}">0.00</span></td>
+                <td>
+                    <span th:if="${order.employee != null}" th:text="${order.employee.name}">Null</span>
+                    <span th:if="${order.employee == null}">Not assigned</span>
+                </td>
+                <td>
+                    <div class="actions">
+                        <form th:if="${order.status.name() == 'CONFIRMED'}" th:action="@{/admin/orders/{id}/assign(id=${order.orderId})}" method="post">
+                            <select name="employeeId" required>
+                                <option value="">Choose employee</option>
+                                <option th:each="employee : ${employees}" th:value="${employee.employeeId}" th:text="${employee.name}">Sabina</option>
+                            </select>
+                            <button class="btn btn-outline btn-small" type="submit">Assign</button>
+                        </form>
+                        <form th:if="${order.status.name() == 'CONFIRMED' and order.employee != null}" th:action="@{/admin/orders/{id}/complete(id=${order.orderId})}" method="post" onsubmit="return confirm('Mark this order as completed?')">
+                            <button class="btn btn-small" type="submit">Complete</button>
+                        </form>
+                        <form th:if="${order.status.name() == 'PENDING' or order.status.name() == 'CONFIRMED'}" th:action="@{/admin/orders/{id}/cancel(id=${order.orderId})}" method="post" onsubmit="return confirm('Are you sure you want to cancel this order?')">
+                            <button class="btn btn-danger btn-small" type="submit">Cancel</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

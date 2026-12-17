@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Checkout')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: shopHeader}"></nav>
+<div class="container">
+    <h2>Checkout</h2>
+    <div class="table-wrap checkout-section">
+        <table>
+            <thead>
+            <tr>
+                <th>Flower</th>
+                <th>Quantity</th>
+                <th>Subtotal</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="line : ${lines}">
+                <td th:text="${line.flower.name}">Red Rose</td>
+                <td th:text="${line.quantity}">3</td>
+                <td>$<span th:text="${#numbers.formatDecimal(line.subtotal, 1, 2)}">6.00</span></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <p class="cart-total">Flowers total: <span class="price">$<span th:text="${#numbers.formatDecimal(total, 1, 2)}">0.00</span></span></p>
+    <form class="form-card" th:action="@{/order/checkout}" method="post">
+        <div class="field">
+            <label for="name">Your name</label>
+            <input type="text" id="name" name="name" required>
+        </div>
+        <div class="field">
+            <label for="phone">Phone</label>
+            <input type="text" id="phone" name="phone" placeholder="e.g. 0221013030" required>
+        </div>
+        <div class="field">
+            <label for="priority">Priority</label>
+            <select id="priority" name="priority">
+                <option value="REGULAR">Regular</option>
+                <option value="URGENT" th:text="'Urgent (+$' + ${#numbers.formatDecimal(urgentFee, 1, 2)} + ')'">Urgent (+$5.00)</option>
+            </select>
+        </div>
+        <div class="form-buttons">
+            <button class="btn" type="submit">Place order</button>
+            <a class="btn btn-outline" th:href="@{/cart}">Back to bouquet</a>
+        </div>
+    </form>
+</div>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

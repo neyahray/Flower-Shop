@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Admin login')}"></head>
+<body class="login-page">
+<div class="login-card">
+    <h1>Admin login</h1>
+    <p class="login-sub">Sign in to manage the shop</p>
+    <p class="message-box" th:if="${error}" th:text="${error}">Error message</p>
+    <form th:action="@{/admin/login}" method="post">
+        <div class="field">
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" placeholder="Enter username" required autofocus>
+        </div>
+        <div class="field">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" placeholder="Enter password" required>
+        </div>
+        <button class="btn btn-wide" type="submit">Sign in</button>
+    </form>
+    <a class="back-link" th:href="@{/shop}">Back to shop</a>
+</div>
+</body>
+</html>

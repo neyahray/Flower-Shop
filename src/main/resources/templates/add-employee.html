@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Add Employee')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: adminHeader('employees')}"></nav>
+<div class="container">
+    <h2>Add new Employee</h2>
+    <form class="form-card" th:action="@{/admin/employees/save}" th:object="${employee}" method="post">
+        <div class="field">
+            <label for="name">Name</label>
+            <input type="text" id="name" th:field="*{name}" required />
+        </div>
+        <div class="field">
+            <label for="position">Position</label>
+            <input type="text" id="position" th:field="*{position}" required />
+        </div>
+        <div class="form-buttons">
+            <button class="btn" type="submit">Save employee</button>
+            <a class="btn btn-outline" th:href="@{/admin/employees}">Cancel</a>
+        </div>
+    </form>
+</div>
+</body>
+</html>

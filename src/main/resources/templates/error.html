@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Error')}"></head>
+<body>
+<th:block th:if="${session?.admin != null}">
+    <nav th:replace="~{fragments/layout :: adminHeader('')}"></nav>
+</th:block>
+<th:block th:if="${session?.admin == null}">
+    <nav th:replace="~{fragments/layout :: shopHeader}"></nav>
+</th:block>
+<div class="container">
+    <h2>Something went wrong</h2>
+    <p class="message-box" th:text="${message}">Error message</p>
+    <a class="btn btn-outline" th:href="@{/shop}">Back to shop</a>
+</div>
+</body>
+</html>

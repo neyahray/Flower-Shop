@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${title}">Flower Shop</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,500&amp;family=Lora:wght@400;600&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<nav th:fragment="adminHeader(active)" class="site-header admin-header">
+    <div class="container">
+        <span class="brand">Flower Shop <span class="badge-admin">Admin</span></span>
+        <div class="header-right">
+            <a th:href="@{/admin/flowers}" th:classappend="${active == 'flowers'} ? 'nav-active'">Flowers</a>
+            <a th:href="@{/admin/orders}" th:classappend="${active == 'orders'} ? 'nav-active'">Orders</a>
+            <a th:href="@{/admin/employees}" th:classappend="${active == 'employees'} ? 'nav-active'">Employees</a>
+            <a th:href="@{/admin/suppliers}" th:classappend="${active == 'suppliers'} ? 'nav-active'">Suppliers</a>
+            <a th:href="@{/shop}">View shop</a>
+            <form class="header-form" th:action="@{/admin/logout}" method="post">
+                <button class="btn-header" type="submit">Log out</button>
+            </form>
+        </div>
+    </div>
+</nav>
+<nav th:fragment="shopHeader" class="site-header">
+    <div class="container">
+        <span class="brand">Flower Shop</span>
+        <div class="header-right">
+            <a th:href="@{/shop}">Shop</a>
+            <a th:href="@{/cart}">Your bouquet<span class="cart-count" th:if="${cartCount != null and cartCount > 0}" th:text="${cartCount}">2</span></a>
+            <span class="badge-admin" th:if="${session?.admin != null}">Admin mode</span>
+            <a th:if="${session?.admin != null}" th:href="@{/admin/flowers}">Admin panel</a>
+            <form th:if="${session?.admin != null}" class="header-form" th:action="@{/admin/logout}" method="post">
+                <button class="btn-header" type="submit">Log out</button>
+            </form>
+        </div>
+    </div>
+</nav>
+<footer th:fragment="footer" class="site-footer">
+    <div class="container">
+        <span>Flower Shop &middot; university project</span>
+        <a th:if="${session?.admin == null}" th:href="@{/admin/login}">Staff login</a>
+    </div>
+</footer>
+<div th:fragment="orderSummary(order)">
+    <p>Order <strong>#<span th:text="${order.orderId}">1</span></strong>
+        <span class="status" th:classappend="'status-' + ${#strings.toLowerCase(order.status)}" th:text="${order.status}">PENDING</span>
+    </p>
+    <div class="table-wrap">
+        <table>
+            <thead>
+            <tr>
+                <th>Flower</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Subtotal</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="item : ${order.items}">
+                <td th:text="${item.flower.name}">Red Rose</td>
+                <td>$<span th:text="${#numbers.formatDecimal(item.unitPrice, 1, 2)}">2.00</span></td>
+                <td th:text="${item.quantity}">3</td>
+                <td>$<span th:text="${#numbers.formatDecimal(item.subtotal, 1, 2)}">6.00</span></td>
+            </tr>
+            <tr th:if="${order.priorityFee > 0}">
+                <td colspan="3">Urgent order fee</td>
+                <td>$<span th:text="${#numbers.formatDecimal(order.priorityFee, 1, 2)}">5.00</span></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <p class="cart-total">Total: <span class="price">$<span th:text="${#numbers.formatDecimal(order.total, 1, 2)}">0.00</span></span></p>
+</div>
+</body>
+</html>

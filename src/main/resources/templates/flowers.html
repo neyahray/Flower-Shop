@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Flowers')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: adminHeader('flowers')}"></nav>
+<div class="container">
+    <div class="page-head">
+        <h2>Flower List</h2>
+        <a class="btn" th:href="@{/admin/flowers/new}">Add new flower</a>
+    </div>
+    <div class="table-wrap">
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Color</th>
+                <th>Stem Size</th>
+                <th>Price</th>
+                <th>Stock</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="flower : ${flowers}">
+                <td th:text="${flower.flowerId}">0</td>
+                <td th:text="${flower.name}">Null</td>
+                <td th:text="${flower.category}">Null</td>
+                <td th:text="${flower.color}">Null</td>
+                <td th:text="${flower.stemSize}">0</td>
+                <td th:text="${flower.price}">0</td>
+                <td th:text="${flower.stockQuantity}">0</td>
+                <td>
+                    <div class="actions">
+                        <a class="btn btn-outline btn-small" th:href="@{/admin/flowers/edit/{id}(id=${flower.flowerId})}">Edit</a>
+                        <form th:action="@{/admin/flowers/delete/{id}(id=${flower.flowerId})}" method="post" onsubmit="return confirm('Are you sure you want to delete this flower?')">
+                            <button class="btn btn-danger btn-small" type="submit">Delete</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Shop')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: shopHeader}"></nav>
+<div class="container">
+    <h2>Our flowers</h2>
+    <form class="filter-form" th:action="@{/shop}" method="get">
+        <select name="category">
+            <option value="">All categories</option>
+            <option th:each="c : ${categories}" th:value="${c}" th:text="${c}" th:selected="${c == category}">Rose</option>
+        </select>
+        <select name="color">
+            <option value="">All colors</option>
+            <option th:each="col : ${colors}" th:value="${col}" th:text="${col}" th:selected="${col == color}">Red</option>
+        </select>
+        <button class="btn" type="submit">Search</button>
+        <a class="btn btn-outline" th:href="@{/shop}">Reset</a>
+    </form>
+    <p class="empty" th:if="${#lists.isEmpty(flowers)}">No flowers found.</p>
+    <div class="cards">
+        <div class="card" th:each="flower : ${flowers}">
+            <div class="card-info">
+                <span class="badge" th:text="${flower.category}">Rose</span>
+                <h3 th:text="${flower.name}">Red Rose</h3>
+                <p>Color: <span th:text="${flower.color}">Red</span></p>
+                <p>Stem: <span th:text="${flower.stemSize}">60</span> cm</p>
+                <p class="price">$<span th:text="${#numbers.formatDecimal(flower.price, 1, 2)}">2.00</span></p>
+                <p class="in-stock" th:if="${flower.stockQuantity > 0}">In stock: <span th:text="${flower.stockQuantity}">10</span></p>
+                <p class="out-of-stock" th:if="${flower.stockQuantity == 0}">Out of stock</p>
+            </div>
+            <img class="card-img" th:if="${!#strings.isEmpty(flower.imageUrl)}" th:src="@{${flower.imageUrl}}" th:alt="${flower.name}">
+            <div class="card-actions" th:if="${flower.stockQuantity > 0 or cartItems[flower.flowerId] != null}">
+                <form class="add-form" th:if="${flower.stockQuantity > 0}" th:action="@{/cart/add}" method="post">
+                    <input type="hidden" name="flowerId" th:value="${flower.flowerId}">
+                    <input type="number" name="quantity" value="1" min="1" th:max="${flower.stockQuantity}">
+                    <button class="btn btn-small" type="submit">Add</button>
+                </form>
+                <div class="in-cart" th:if="${cartItems[flower.flowerId] != null}">
+                    <form th:action="@{/cart/decrease}" method="post">
+                        <input type="hidden" name="flowerId" th:value="${flower.flowerId}">
+                        <button class="btn-minus" type="submit">&minus;</button>
+                    </form>
+                    <span>In bouquet: <strong th:text="${cartItems[flower.flowerId]}">3</strong></span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

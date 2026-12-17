@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Employees')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: adminHeader('employees')}"></nav>
+<div class="container">
+    <div class="page-head">
+        <h2>Employee List</h2>
+        <a class="btn" th:href="@{/admin/employees/new}">Add new employee</a>
+    </div>
+    <div class="table-wrap">
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Position</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="employee : ${employees}">
+                <td th:text="${employee.employeeId}">0</td>
+                <td th:text="${employee.name}">Null</td>
+                <td th:text="${employee.position}">Null</td>
+                <td>
+                    <div class="actions">
+                        <a class="btn btn-outline btn-small" th:href="@{/admin/employees/edit/{id}(id=${employee.employeeId})}">Edit</a>
+                        <form th:action="@{/admin/employees/delete/{id}(id=${employee.employeeId})}" method="post" onsubmit="return confirm('Are you sure you want to delete this employee?')">
+                            <button class="btn btn-danger btn-small" type="submit">Delete</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

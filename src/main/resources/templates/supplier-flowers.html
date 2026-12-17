@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Supplier flowers')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: adminHeader('suppliers')}"></nav>
+<div class="container">
+    <div class="page-head">
+        <h2>Flowers of <span th:text="${supplier.companyName}">Company</span></h2>
+        <a class="btn btn-outline" th:href="@{/admin/suppliers}">Back to suppliers</a>
+    </div>
+    <p class="empty" th:if="${#lists.isEmpty(supplier.flowers)}">This supplier has no flowers yet.</p>
+    <div class="table-wrap" th:if="${!#lists.isEmpty(supplier.flowers)}">
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Color</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="flower : ${supplier.flowers}">
+                <td th:text="${flower.flowerId}">1</td>
+                <td th:text="${flower.name}">Red Rose</td>
+                <td th:text="${flower.category}">Rose</td>
+                <td th:text="${flower.color}">Red</td>
+                <td>
+                    <form th:action="@{/admin/suppliers/{id}/flowers/remove(id=${supplier.supplierId})}" method="post" onsubmit="return confirm('Remove this flower from the supplier?')">
+                        <input type="hidden" name="flowerId" th:value="${flower.flowerId}">
+                        <button class="btn btn-danger btn-small" type="submit">Remove</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <h3 class="section-title">Add a flower</h3>
+    <form class="form-card" th:action="@{/admin/suppliers/{id}/flowers/add(id=${supplier.supplierId})}" method="post">
+        <div class="field">
+            <label for="flowerId">Flower</label>
+            <select id="flowerId" name="flowerId" required>
+                <option value="">Choose a flower</option>
+                <option th:each="f : ${allFlowers}" th:value="${f.flowerId}" th:text="${f.name}">Red Rose</option>
+            </select>
+        </div>
+        <div class="form-buttons">
+            <button class="btn" type="submit">Add flower</button>
+        </div>
+    </form>
+</div>
+</body>
+</html>

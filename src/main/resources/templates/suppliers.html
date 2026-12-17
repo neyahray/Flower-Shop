@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Suppliers')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: adminHeader('suppliers')}"></nav>
+<div class="container">
+    <div class="page-head">
+        <h2>Supplier List</h2>
+        <a class="btn" th:href="@{/admin/suppliers/new}">Add new supplier</a>
+    </div>
+    <div class="table-wrap">
+        <table>
+            <thead>
+            <tr>
+                <th>Id</th>
+                <th>Company</th>
+                <th>Flowers</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="supplier : ${suppliers}">
+                <td th:text="${supplier.supplierId}">0</td>
+                <td th:text="${supplier.companyName}">Null</td>
+                <td>
+                    <span th:each="flower, stat : ${supplier.flowers}" th:text="${flower.name} + (${stat.last} ? '' : ', ')">Null</span>
+                    <span th:if="${#lists.isEmpty(supplier.flowers)}">No flowers yet</span>
+                </td>
+                <td>
+                    <div class="actions">
+                        <a class="btn btn-outline btn-small" th:href="@{/admin/suppliers/edit/{id}(id=${supplier.supplierId})}">Edit</a>
+                        <form th:action="@{/admin/suppliers/delete/{id}(id=${supplier.supplierId})}" method="post" onsubmit="return confirm('Are you sure you want to delete this supplier?')">
+                            <button class="btn btn-danger btn-small" type="submit">Delete</button>
+                        </form>
+                        <a class="btn btn-small" th:href="@{/admin/suppliers/{id}/flowers(id=${supplier.supplierId})}">Flowers</a>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

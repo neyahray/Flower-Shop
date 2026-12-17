@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Payment')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: shopHeader}"></nav>
+<div class="container">
+    <h2>Payment</h2>
+    <p class="empty">Your flowers are reserved. Please complete the payment.</p>
+    <div th:replace="~{fragments/layout :: orderSummary(${order})}"></div>
+    <div class="pay-actions">
+        <form th:action="@{/order/{id}/pay(id=${order.orderId})}" method="post">
+            <button class="btn" type="submit">Pay</button>
+        </form>
+        <form th:action="@{/order/{id}/fail(id=${order.orderId})}" method="post">
+            <button class="btn btn-danger" type="submit">Simulate payment failure</button>
+        </form>
+    </div>
+</div>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

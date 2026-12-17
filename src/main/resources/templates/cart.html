@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Your bouquet')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: shopHeader}"></nav>
+<div class="container">
+    <h2>Your bouquet</h2>
+    <div th:if="${#lists.isEmpty(lines)}">
+        <p class="empty">Your bouquet is empty.</p>
+        <a class="btn" th:href="@{/shop}">Choose flowers</a>
+    </div>
+    <div th:if="${!#lists.isEmpty(lines)}">
+        <div class="table-wrap">
+            <table>
+                <thead>
+                <tr>
+                    <th>Flower</th>
+                    <th>Price</th>
+                    <th>Quantity</th>
+                    <th>Subtotal</th>
+                    <th></th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="line : ${lines}">
+                    <td th:text="${line.flower.name}">Red Rose</td>
+                    <td>$<span th:text="${#numbers.formatDecimal(line.flower.price, 1, 2)}">2.00</span></td>
+                    <td>
+                        <form class="qty-form" th:action="@{/cart/update}" method="post">
+                            <input type="hidden" name="flowerId" th:value="${line.flower.flowerId}">
+                            <input type="number" name="quantity" th:value="${line.quantity}" min="0" th:max="${line.flower.stockQuantity}">
+                            <button class="btn btn-outline btn-small" type="submit">Update</button>
+                        </form>
+                    </td>
+                    <td>$<span th:text="${#numbers.formatDecimal(line.subtotal, 1, 2)}">4.00</span></td>
+                    <td>
+                        <form th:action="@{/cart/remove}" method="post">
+                            <input type="hidden" name="flowerId" th:value="${line.flower.flowerId}">
+                            <button class="btn btn-danger btn-small" type="submit">Remove</button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <p class="cart-total">Total: <span class="price">$<span th:text="${#numbers.formatDecimal(total, 1, 2)}">0.00</span></span></p>
+        <div class="cart-actions">
+            <a class="btn btn-outline" th:href="@{/shop}">Continue shopping</a>
+            <a class="btn" th:href="@{/order/checkout}">Checkout</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>
